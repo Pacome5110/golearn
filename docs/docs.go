@@ -97,8 +97,6 @@ var SwaggerInfo = &swag.Spec{
 	Description:      "Uzaktan Eğitim Platformu REST API",
 	InfoInstanceName: "swagger",
 	SwaggerTemplate:  docTemplate,
-	LeftDelim:        "{{",
-	RightDelim:       "}}",
 }
 
 func init() {
