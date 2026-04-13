@@ -42,6 +42,17 @@ func GetCourse(c *gin.Context) {
     c.JSON(http.StatusOK, course)
 }
 
+// @Summary Yeni kurs oluştur
+// @Description Öğretmen rolüne sahip kullanıcı yeni kurs oluşturur
+// @Tags courses
+// @Accept json
+// @Produce json
+// @Param course body models.Course true "Kurs bilgileri"
+// @Success 201 {object} models.Course
+// @Failure 400 {object} map[string]string
+// @Failure 403 {object} map[string]string
+// @Security BearerAuth
+// @Router /courses [post]
 func CreateCourse(c *gin.Context) {
     var course models.Course
     if err := c.ShouldBindJSON(&course); err != nil {

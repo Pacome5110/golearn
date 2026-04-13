@@ -1,0 +1,53 @@
+basePath: /api
+definitions:
+  models.Course:
+    type: object
+host: localhost:8090
+info:
+  contact: {}
+  description: Uzaktan Eğitim Platformu REST API
+  title: GoLearn API
+  version: "1.0"
+paths:
+  /courses:
+    post:
+      consumes:
+      - application/json
+      description: Öğretmen rolüne sahip kullanıcı yeni kurs oluşturur
+      parameters:
+      - description: Kurs bilgileri
+        in: body
+        name: course
+        required: true
+        schema:
+          $ref: '#/definitions/models.Course'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.Course'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties:
+              type: string
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Yeni kurs oluştur
+      tags:
+      - courses
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
