@@ -12,6 +12,7 @@ func main() {
 
     r := gin.Default()
     r.Use(middleware.CORSMiddleware())
+    r.Use(middleware.RateLimitMiddleware())
 
     // Auth routes (herkese açık)
     auth := r.Group("/api/auth")
